@@ -1,0 +1,1221 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<link rel="icon" type="image/svg+xml" href="https://upload.wikimedia.org/wikipedia/en/c/c3/National_Taiwan_Normal_University_logo.svg" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>大專校院AI人才培育協作輔導團 北區服務窗口</title>
+<style>
+ :root{font-family:Inter,"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:#eff7ff;background:#030a1c;--cyan:#65dfff;--blue:#319dff}
+ *{box-sizing:border-box}html,body{margin:0;min-height:100%}
+ body{background:radial-gradient(ellipse 88% 78% at 77% 87%,#084b86 0%,#06305a 29%,#041c3b 54%,#020819 85%),#020819;overflow-x:hidden}
+ body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(15,107,189,.03),transparent 50%),radial-gradient(ellipse at 65% 50%,transparent 32%,rgba(2,8,25,.28) 100%)}
+ .shell{max-width:1500px;margin:auto;min-height:100svh;position:relative;display:flex;flex-direction:column}
+ header{height:66px;padding:0 clamp(22px,3.2vw,48px);display:flex;align-items:center;justify-content:space-between;gap:24px;position:relative;z-index:3}
+ .brand{font-size:25px;font-weight:800;letter-spacing:-1.6px;white-space:nowrap}.brand span{color:#8cdcff}
+ .topright{display:flex;align-items:center;gap:12px;font-size:12px;color:#9cb7d3}.topright .orb{height:7px;width:7px;background:#6bedef;border-radius:50%;box-shadow:0 0 9px #00ccff}
+ .navtag{border:1px solid rgba(161,215,255,.17);border-radius:999px;padding:9px 14px;background:rgba(13,49,87,.23)}
+ main{padding:54px clamp(22px,3.2vw,48px) 42px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(400px,.95fr);align-items:center;gap:clamp(24px,4vw,75px);flex:1}
+ .copy{position:relative;z-index:2;max-width:720px}.eyebrow{display:flex;align-items:center;gap:11px;color:#6fd6ff;letter-spacing:.18em;font-size:12px;font-weight:700;margin-bottom:24px}
+ .eyebrow:before{content:"";width:25px;height:1px;background:#61d7ff;box-shadow:0 0 12px #3be1ff}
+ h1{font-weight:680;letter-spacing:-.035em;line-height:1.25;margin:0;font-size:clamp(37px,4.35vw,67px);text-wrap:balance}
+ h1 em{font-style:normal;color:#b6ebff;text-shadow:0 0 34px rgba(56,155,253,.21)}
+ .lead{margin:22px 0 0;max-width:560px;color:#98cbef;line-height:1.85;font-size:clamp(15px,1.4vw,18px)}
+ .lead strong{color:#ccefff;font-weight:600}
+ .features{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:35px}
+ .pill{display:flex;align-items:center;gap:9px;border-radius:999px;background:linear-gradient(180deg,#58b6ff,#176dc3);color:white;padding:12px 20px;border:1px solid rgba(207,239,255,.45);font-size:14px;font-weight:700;box-shadow:0 7px 20px rgba(15,112,206,.24);cursor:pointer;transition:filter .2s,transform .2s}
+ .pill:hover{filter:brightness(1.15);transform:translateY(-1px)}
+ .secondary{border:0;background:transparent;color:#e6f7ff;font-weight:600;font-size:14px;cursor:pointer;padding:12px 10px}
+ .secondary:hover{color:#74dcff}.controls{margin-top:40px;border-top:1px solid rgba(144,197,237,.24);padding-top:25px;max-width:570px}
+ .controls-head{display:flex;justify-content:space-between;align-items:center;gap:16px;color:#b2d7f5;font-size:13px}
+ .slider-row{display:flex;align-items:center;gap:16px;margin-top:17px;color:#add0ea;font-size:12px}
+ input[type=range]{width:100%;height:5px;accent-color:#58cbff;cursor:pointer}
+ .info{display:flex;gap:28px;flex-wrap:wrap;margin-top:27px}
+ .info-item{border-left:1px solid rgba(130,185,227,.27);padding-left:20px;color:#a3cce8;font-size:12px;line-height:1.5}.info-item strong{display:block;color:#fff;font-size:28px;font-weight:750;line-height:1.25}.info-item:first-child{border-left:0;padding-left:0}
+ .map-side{min-height:610px;position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate;max-width:660px;width:100%;justify-self:center}
+ .map-wrap{position:relative;width:100%;height:610px;overflow:hidden;border-radius:0;background:transparent;box-shadow:none;contain:layout paint}
+ canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;display:block;pointer-events:auto}
+ .foot{position:relative;padding:12px clamp(22px,3.2vw,48px) 23px;font-size:11px;color:#81a9c9;display:flex;justify-content:space-between;gap:24px}
+ .legend{display:flex;align-items:center;gap:8px}.legend i{width:22px;height:3px;background:#b9f6ff;border-radius:10px;box-shadow:0 0 10px 3px rgba(68,213,250,.55)}
+ .map-upload{position:absolute;bottom:9px;left:0;right:0;text-align:center;font-size:11px;color:#92bad9;z-index:4}.map-upload input{max-width:190px;color:#9fdcff;font-size:11px}.map-status{position:absolute;top:10px;left:12px;right:12px;z-index:4;text-align:center;font-size:12px;color:#b6dffb;pointer-events:none;text-shadow:0 2px 8px #041020}
+ @media (max-width:980px){main{grid-template-columns:1fr;padding-top:44px;gap:25px}.map-side{max-width:720px;min-height:500px}.map-wrap{height:min(72vw,580px)}.copy{max-width:800px}h1{font-size:clamp(38px,6.2vw,60px)}}
+ @media (max-width:550px){header{height:62px}.brand{font-size:23px}.navtag{display:none}main{padding-top:28px}.map-side{min-height:400px}.map-wrap{height:480px}.lead{font-size:15px}.info{gap:18px}.info-item strong{font-size:22px}.source{font-size:9px}.foot{flex-direction:column;gap:6px}}
+ @media (prefers-reduced-motion:reduce){.pill{transition:none}}
+
+ /* Partner school section — public/private groups, aligned heights */
+ .copy{max-width:740px;min-width:0}
+ .partner-heading{margin-bottom:20px}
+ .partner-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+ .partner-title-row h1{font-size:clamp(32px,3.15vw,48px);font-weight:800;letter-spacing:.015em;line-height:1.25;margin:0}
+ .partner-title-row h1 span{color:#9ee8ff}
+ .partner-count{display:flex;align-items:baseline;gap:7px;color:#b5dafa;white-space:nowrap;flex-shrink:0}
+ .partner-count b{font-size:30px;font-weight:760;color:#e3f8ff;line-height:1}
+ .partner-count small{font-size:12px}
+ .partner-intro{color:#b1d3eb;font-size:clamp(12px,1vw,14px);line-height:1.8;margin:12px 0 0;max-width:680px;font-weight:500}
+ .partner-intro strong{color:#e3f7ff;font-weight:650}
+ .school-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+ .school-group{min-width:0;display:flex;flex-direction:column}
+ .school-group-title{font-size:clamp(17px,1.6vw,22px);font-weight:800;letter-spacing:.015em;margin:0 0 12px;line-height:1.4;white-space:nowrap}
+ .school-group-title.public{color:#6ee0b8}
+ .school-group-title.private{color:#7ddaff}
+ .school-group-title span{font-weight:600;opacity:.7;padding:0 4px}
+ .school-list{padding:0;margin:0;list-style:none;display:grid;gap:7px;flex:1;height:358px}
+ .school-list.public{grid-template-rows:repeat(6,minmax(0,1fr))}
+ .school-list.private{grid-template-rows:repeat(8,minmax(0,1fr))}
+ .school{min-height:0;display:flex;align-items:center;gap:9px;padding:3px 8px;border:1px solid rgba(113,183,222,.34);border-radius:5px;background:linear-gradient(100deg,rgba(48,98,134,.27),rgba(17,49,84,.2));font-size:clamp(13px,1.14vw,17px);line-height:1.15;font-weight:690;letter-spacing:-.013em;white-space:nowrap;color:#edf7ff}
+ .school > span:last-child{font-size:1.17em;font-weight:760}
+ .school-number{display:block;flex:0 0 23px;font-size:clamp(12px,1.15vw,16px);font-weight:800;color:#7ddaff;font-variant-numeric:tabular-nums}
+ .school-list.public .school-number{color:#6ee0b8}
+ .school.featured{border:2px solid #5bdca9;background:linear-gradient(100deg,rgba(62,167,124,.3),rgba(26,94,106,.2));box-shadow:inset 0 0 0 1px rgba(46,198,136,.16),0 0 16px rgba(40,205,144,.08);padding-left:8px}
+ .copy .features{margin-top:15px;justify-content:flex-end}
+ .copy .secondary{border:1px solid rgba(120,195,240,.23);background:rgba(13,58,104,.25);border-radius:999px;padding:9px 15px;font-size:12px}
+ .copy .controls{margin-top:13px;padding-top:14px}
+ .copy .info{margin-top:15px}
+ .copy .info-item strong{font-size:22px}
+ main{grid-template-columns:minmax(0,1.18fr) minmax(375px,.82fr);gap:clamp(16px,2.7vw,42px)}
+ @media(max-width:1100px) and (min-width:981px){.school{gap:6px;padding:3px 5px;font-size:12px}.school-number{flex-basis:20px}.school-columns{gap:9px}}
+ @media(max-width:980px){main{grid-template-columns:1fr}.copy{max-width:760px}.school{font-size:16px}.partner-title-row h1{font-size:44px}.school-list{height:355px}}
+ @media(max-width:550px){.partner-title-row h1{font-size:31px}.partner-count b{font-size:25px}.partner-count small{font-size:10px}.partner-intro{font-size:12px}.school-columns{gap:9px}.school-group-title{font-size:15px}.school-group-title span{padding:0 1px}.school-list{height:350px;gap:5px}.school{font-size:clamp(10px,2.65vw,13px);gap:4px;padding:2px 4px;letter-spacing:-.03em}.school-number{font-size:11px;flex-basis:16px}.school.featured{padding-left:3px}.copy .info{gap:12px}.copy .info-item{padding-left:12px}.copy .info-item strong{font-size:19px}}
+
+ /* Refined bottom controls: LIVE and pause button in one aligned row */
+ header{justify-content:flex-start}
+ main{padding-top:35px;padding-bottom:32px}
+ .copy .controls{margin-top:24px;padding-top:18px;max-width:none;border-top:1px solid rgba(144,197,237,.18)}
+ .copy .info{display:grid;grid-template-columns:minmax(75px,.8fr) minmax(95px,1fr) minmax(98px,1fr) auto;align-items:center;gap:0;margin-top:22px;width:100%;min-height:58px}
+ .copy .info-item{padding:0 12px;border-left:1px solid rgba(130,185,227,.27);min-width:0}
+ .copy .info-item:first-child{padding-left:0;border-left:0}
+ .copy .info-item strong{font-size:clamp(21px,2vw,27px);letter-spacing:.01em}
+ .copy .info-item{font-size:11px;white-space:nowrap}
+ .copy .info-item small{font-size:13px!important}
+ .copy .secondary.pause-inline{align-self:center;justify-self:end;white-space:nowrap;margin-left:10px;padding:10px 13px;font-size:12px;min-height:39px;border-radius:11px;background:rgba(33,111,169,.22);border:1px solid rgba(113,211,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.035);color:#d8f4ff;cursor:pointer}
+ .copy .secondary.pause-inline:hover{background:rgba(34,119,186,.38);border-color:rgba(130,225,255,.65)}
+ .map-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+ @media(max-width:1100px) and (min-width:981px){.copy .info{grid-template-columns:minmax(66px,.8fr) minmax(86px,1fr) minmax(93px,1fr) auto}.copy .info-item{padding:0 8px}.copy .secondary.pause-inline{font-size:11px;padding:9px 8px;margin-left:4px}}
+ @media(max-width:550px){main{padding-top:26px}.copy .info{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.copy .info-item{padding:0 7px;font-size:10px}.copy .info-item strong{font-size:21px}.copy .secondary.pause-inline{grid-column:3;grid-row:2;margin:0;justify-self:end}.copy .info-item small{font-size:11px!important}}
+
+ /* 2026-11 header navigation and map proportion refinement */
+ header{height:auto;min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px}
+ .brand{font-size:clamp(18px,1.65vw,25px);letter-spacing:-.055em;flex-shrink:0}
+ .site-nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(3px,.48vw,10px);flex-wrap:wrap}
+ .nav-link{appearance:none;font-family:inherit;font-size:clamp(12px,.91vw,14px);color:#c8e5f7;font-weight:700;line-height:1.15;background:rgba(29,93,137,.11);border:1px solid transparent;border-radius:9px;padding:11px clamp(7px,.78vw,12px);white-space:nowrap;cursor:default;transition:background .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+ .nav-link:hover,.nav-link:focus-visible{background:rgba(53,160,223,.24);color:#ecfaff;border-color:rgba(112,221,255,.54);box-shadow:0 0 18px rgba(42,176,250,.13),inset 0 1px 0 rgba(207,245,255,.08);transform:translateY(-2px);outline:none}
+ .nav-link:active{transform:translateY(0)}
+ main{flex:1;align-items:start;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);padding-top:12px;padding-bottom:24px;gap:clamp(16px,2vw,32px)}
+ .copy{max-width:none}
+ .map-side{max-width:none;min-height:0;width:100%;height:100%;align-self:stretch;justify-self:stretch}
+ .map-wrap{width:100%;height:100%;min-height:550px}
+ .partner-heading{margin-bottom:19px}
+ @media(max-width:1180px){header{align-items:flex-start;flex-wrap:wrap;row-gap:5px}.site-nav{justify-content:flex-start}.brand{width:100%}main{padding-top:10px}}
+ @media(max-width:980px){main{grid-template-columns:1fr;gap:10px}.copy{max-width:none}.map-side{height:560px;min-height:0;max-width:720px;justify-self:center}.map-wrap{height:100%;min-height:0}}
+ @media(max-width:550px){header{padding-top:13px}.brand{font-size:clamp(15px,4.3vw,21px);white-space:normal}.site-nav{gap:4px}.nav-link{font-size:11px;padding:9px 8px;border-color:rgba(110,170,210,.14)}main{padding-top:12px}.map-side{height:480px}.map-wrap{height:100%;min-height:0}}
+ @media(prefers-reduced-motion:reduce){.nav-link{transition:none}}
+
+ /* Desktop alignment pass: both columns share the same top and bottom baselines. */
+ @media (min-width:981px){
+  main{align-items:stretch;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);padding-top:12px;padding-bottom:19px}
+  .copy{display:flex;flex-direction:column;min-width:0;align-self:stretch}
+  .partner-heading{margin-bottom:23px}
+  .partner-title-row h1{font-size:clamp(43px,3.45vw,56px);line-height:1.2}
+  .partner-count b{font-size:34px}
+  .partner-intro{font-size:clamp(13px,1.04vw,16px);margin-top:14px;line-height:1.7}
+  .school-columns{gap:18px}
+  .school-group-title{font-size:clamp(22px,1.7vw,27px);margin-bottom:13px}
+  .school-list{height:clamp(455px,53vh,500px);gap:8px}
+  .school{font-size:clamp(17px,1.32vw,22px);gap:10px;padding:4px 10px;border-radius:6px}
+  .school-number{font-size:clamp(16px,1.22vw,20px);flex-basis:27px}
+  .school.featured{padding-left:11px}
+  .copy .controls{margin-top:25px;padding-top:19px}
+  .controls-head{font-size:14px}
+  .slider-row{margin-top:19px;font-size:13px}
+  .copy .info{margin-top:24px;min-height:64px}
+  .copy .info-item strong{font-size:29px}
+  .copy .info-item{font-size:12px}
+  .copy .secondary.pause-inline{font-size:12px;padding:11px 14px}
+  .map-side{align-self:stretch;min-height:0}
+  .map-wrap{height:100%;min-height:0}
+ }
+ @media (min-width:981px) and (max-width:1180px){
+  .school{font-size:15px;padding:4px 6px;gap:6px}
+  .school-number{font-size:14px;flex-basis:21px}
+  .school-list{height:455px}
+ }
+
+ /* NTNU masthead identity: logo | center name */
+ .site-identity{display:flex;align-items:center;gap:clamp(10px,.85vw,16px);min-width:0;flex:1 1 auto}
+ .ntnu-logo{display:block;width:clamp(150px,13vw,205px);height:48px;object-fit:contain;object-position:left center;flex:0 0 auto}
+ .identity-divider{display:block;width:1px;height:34px;flex:0 0 1px;background:rgba(195,226,250,.67)}
+ .site-identity .brand{flex:0 1 auto;min-width:0;white-space:normal;font-size:clamp(14px,1.12vw,20px);letter-spacing:-.025em;line-height:1.35}
+ .site-identity .brand span{color:#8cdcff}
+ header{gap:clamp(10px,1.2vw,22px)}
+ .site-nav{flex:0 0 auto}
+ @media(max-width:1320px){.ntnu-logo{width:160px;height:43px}.site-identity .brand{font-size:15px}.site-nav{gap:2px}.nav-link{font-size:12px;padding:9px 6px}}
+ @media(max-width:1180px){.site-identity{width:100%}.ntnu-logo{width:180px}.site-identity .brand{font-size:clamp(15px,1.8vw,20px)}.site-nav{width:100%;justify-content:flex-end}}
+ @media(max-width:550px){.site-identity{gap:8px}.ntnu-logo{width:112px;height:36px}.identity-divider{height:31px}.site-identity .brand{width:auto;font-size:clamp(12px,3vw,15px)}.site-nav{justify-content:flex-start;gap:5px}}
+
+ /* Align the navigation's left edge to the map column and scale it to the masthead title. */
+ @media (min-width:1181px){
+   header{
+     display:grid;
+     grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);
+     column-gap:clamp(16px,2vw,32px);
+     align-items:center;
+     justify-content:initial;
+   }
+   .site-identity{width:100%;min-width:0}
+   .site-nav{
+     width:100%;min-width:0;
+     display:flex;justify-content:space-between;
+     align-items:center;flex-wrap:nowrap;gap:clamp(3px,.35vw,7px);
+   }
+   .nav-link{
+     font-size:clamp(14px,1.12vw,20px);
+     padding:11px clamp(2px,.4vw,7px);
+     font-weight:800;
+     text-align:center;
+   }
+ }
+ @media (min-width:1181px) and (max-width:1320px){
+   .nav-link{font-size:clamp(14px,1.12vw,20px);padding:9px 2px}
+ }
+
+ /* === 14 校互動定位點與連動高亮 === */
+ .map-wrap{overflow:visible}
+ .marker-layer{position:absolute;inset:0;z-index:3;pointer-events:none}
+ .map-marker{position:absolute;left:0;top:0;width:28px;height:38px;padding:0;border:0;background:transparent;cursor:pointer;transform:translate(-50%,-94%);pointer-events:auto;filter:drop-shadow(0 0 10px rgba(var(--accent-rgb),.55));transition:transform .22s ease,filter .22s ease,opacity .22s ease}
+ .map-marker svg{display:block;width:100%;height:100%;overflow:visible}
+ .map-marker .pin-shadow{fill:rgba(0,0,0,.18)}
+ .map-marker .pin-fill{fill:var(--accent,#58cbff)}
+ .map-marker .pin-core{fill:rgba(255,255,255,.96)}
+ .map-marker .pin-ring{fill:none;stroke:rgba(255,255,255,.45);stroke-width:1}
+ .map-marker.is-active,.map-marker:hover{transform:translate(-50%,-96%) scale(1.16);filter:drop-shadow(0 0 16px rgba(var(--accent-rgb),.95)) drop-shadow(0 0 28px rgba(var(--accent-rgb),.78));z-index:4}
+ .map-marker::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-28%);background:rgba(var(--accent-rgb),.16);box-shadow:0 0 0 0 rgba(var(--accent-rgb),.44);opacity:0;pointer-events:none}
+ .map-marker.is-active::after,.map-marker:hover::after{opacity:1;animation:markerPulse 1.35s ease-out infinite}
+ @keyframes markerPulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.48)}70%{box-shadow:0 0 0 15px rgba(var(--accent-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),0)}}
+ .map-tooltip{position:absolute;z-index:6;min-width:210px;max-width:290px;padding:10px 12px;border-radius:14px;border:1px solid rgba(205,234,255,.2);background:linear-gradient(180deg,rgba(6,26,54,.94),rgba(5,18,38,.92));backdrop-filter:blur(10px);box-shadow:0 18px 32px rgba(0,0,0,.34),0 0 0 1px rgba(255,255,255,.03) inset;color:#eef8ff;font-size:12px;line-height:1.55;pointer-events:none;transform:translate(-50%,-114%)}
+ .map-tooltip strong{display:block;font-size:14px;line-height:1.35;margin-bottom:3px;color:#fff}
+ .map-tooltip .tooltip-address{color:#b9dbf3}
+ .map-tooltip .tooltip-tag{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:11px;color:#def4ff}
+ .map-tooltip .tooltip-dot{width:9px;height:9px;border-radius:50%;background:var(--accent,#58cbff);box-shadow:0 0 9px rgba(var(--accent-rgb),.75)}
+ .school{position:relative;transition:transform .18s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease}
+ .school[data-school-id]{border-color:rgba(var(--accent-rgb,113,183,222),.42);background:linear-gradient(100deg,rgba(var(--accent-rgb,48,98,134),.26),rgba(var(--accent-rgb,48,98,134),.12));box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb,48,98,134),.12)}
+ .school[data-school-id] .school-number{color:rgba(var(--accent-rgb,125,218,255),1)}
+ .school[data-school-id].is-active,.school[data-school-id]:hover{transform:translateY(-1px);border-color:rgba(var(--accent-rgb,125,218,255),.95);background:linear-gradient(100deg,rgba(var(--accent-rgb,48,98,134),.45),rgba(var(--accent-rgb,48,98,134),.22));box-shadow:0 0 0 1px rgba(var(--accent-rgb,125,218,255),.2) inset,0 0 20px rgba(var(--accent-rgb,125,218,255),.22),0 0 34px rgba(var(--accent-rgb,125,218,255),.11)}
+ .school.featured[data-school-id]{border-width:2px;padding-left:8px}
+ .school .school-pin-dot{position:absolute;right:10px;top:50%;width:9px;height:9px;border-radius:50%;transform:translateY(-50%);background:rgba(var(--accent-rgb,125,218,255),.92);box-shadow:0 0 10px rgba(var(--accent-rgb,125,218,255),.52)}
+ .school:hover .school-pin-dot,.school.is-active .school-pin-dot{box-shadow:0 0 13px rgba(var(--accent-rgb,125,218,255),.85),0 0 22px rgba(var(--accent-rgb,125,218,255),.55)}
+ .map-status{position:absolute!important;width:1px!important;height:1px!important;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+ @media(max-width:980px){.map-status{position:relative;bottom:auto;left:auto;right:auto;margin-top:10px}.map-tooltip{display:none !important}}
+ 
+
+/* Marker collision handling: display pins can be nudged; anchor dots remain at geographic coordinates. */
+.marker-leader-svg {position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0;}
+.marker-leader-line {fill:none;stroke:var(--accent);stroke-width:1.55;stroke-opacity:.54;stroke-dasharray:3.2 4;filter:drop-shadow(0 0 2px var(--accent));transition:stroke-opacity .2s,stroke-width .2s;}
+.marker-leader-end {display:none;fill:var(--accent);fill-opacity:.93;stroke:#e8fbff;stroke-width:1.1;filter:drop-shadow(0 0 4px var(--accent));}
+.marker-leader-group.is-active .marker-leader-line {stroke-opacity:.95;stroke-width:2.5;stroke-dasharray:none;filter:drop-shadow(0 0 6px var(--accent));}
+.marker-leader-group.is-active .marker-leader-end {stroke-width:2.3;filter:drop-shadow(0 0 9px var(--accent));}
+.map-marker {z-index:1;}
+.map-marker.is-active,.map-marker:hover,.map-marker:focus-visible {z-index:6;}
+.map-marker:focus-visible {outline:2px solid white;outline-offset:4px;border-radius:10px;}
+.map-tooltip {max-width:260px;}
+@media (prefers-reduced-motion:reduce){.map-marker::after {animation:none!important}.school,.map-marker{transition:none!important}}
+
+/* Partner rows: clearly interactive even when not using actual navigation links. */
+.school[data-school-id],.school[data-school-id] * {cursor:pointer}
+.school[data-school-id] {user-select:none}
+/* A small attribution inside the imagery viewport, without changing content layout. */
+.imagery-credit{position:absolute;right:10px;bottom:8px;z-index:4;font-size:10px;line-height:1.2;color:rgba(225,244,255,.85);text-decoration:none;padding:5px 7px;border-radius:5px;background:rgba(0,16,32,.65);backdrop-filter:blur(4px)}
+.imagery-credit:hover{color:#fff;background:rgba(6,45,76,.9)}
+
+ /* 2026-11-27: condensed brightness controls, integrated pause button. */
+ .copy .controls{max-width:none;margin-top:24px;padding-top:29px}
+ .brightness-controls{display:flex;align-items:center;gap:13px;width:100%;min-height:52px}
+ .brightness-icon{flex:0 0 27px;width:27px;height:27px;display:grid;place-items:center;color:#d9f5ff}
+ .brightness-icon svg{width:27px;height:27px;display:block}
+ .brightness-icon.sun-icon{flex-basis:31px;width:31px;height:31px}
+ .brightness-icon.sun-icon svg{width:31px;height:31px}
+ .brightness-slider-wrap{position:relative;flex:1 1 auto;min-width:65px;height:45px;display:flex;align-items:flex-end;padding-bottom:7px}
+ .brightness-slider-wrap input[type=range]{-webkit-appearance:none;appearance:none;display:block;margin:0;width:100%;height:20px;background:transparent;accent-color:#58cbff;cursor:pointer;outline-offset:5px}
+ .brightness-slider-wrap input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,#58cbff,#58cbff);border-radius:8px}
+ .brightness-slider-wrap input[type=range]::-moz-range-track{height:4px;background:#58cbff;border-radius:8px}
+ .brightness-slider-wrap input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;background:#58cbff;border:0;margin-top:-6px;box-shadow:0 0 1px rgba(0,0,0,.15)}
+ .brightness-slider-wrap input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#58cbff;border:0;box-shadow:0 0 1px rgba(0,0,0,.15)}
+ .brightness-slider-wrap output{position:absolute;left:calc(8px + (100% - 16px) * var(--thumb-ratio,.70588));top:0;transform:translateX(-50%);font-size:12px;line-height:1.3;color:#bfeaff;white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:none}
+ .copy .secondary.pause-inline{flex:0 0 auto;align-self:center;justify-self:auto;margin:0 0 0 clamp(4px,1vw,18px);min-width:99px;padding:10px 12px;font-size:12px}
+ .copy .info{display:none!important}
+ .partner-intro{max-width:none;width:100%;overflow:visible}
+ .map-tooltip{min-width:170px;max-width:235px;padding:10px 13px;transform:translate(-50%,0);text-align:left}
+ .map-tooltip[hidden]{display:none!important}
+ .map-tooltip strong{font-size:14px;margin:0}
+ .map-tooltip .tooltip-tag{margin-top:5px}
+ @media(min-width:981px){.partner-intro{font-size:clamp(12px,.94vw,15px)}.copy .controls{margin-top:25px;padding-top:28px}}
+ @media(max-width:980px){.map-tooltip{display:block!important}.map-tooltip[hidden]{display:none!important}}
+ @media(max-width:550px){.brightness-controls{gap:7px}.brightness-icon{flex-basis:22px;width:22px;height:22px}.brightness-icon svg{width:22px;height:22px}.brightness-icon.sun-icon{flex-basis:24px;width:24px;height:24px}.brightness-icon.sun-icon svg{width:24px;height:24px}.copy .secondary.pause-inline{min-width:78px;padding:9px 7px;font-size:10px;margin-left:2px}.map-tooltip{display:block!important;font-size:11px;min-width:145px;max-width:180px}.map-tooltip[hidden]{display:none!important}}
+
+ /* Final UI: the value is INSIDE a movable outlined pill, exactly on the native thumb. */
+ .brightness-slider-wrap{height:54px;display:flex;align-items:center;padding:0;isolation:isolate}
+ .brightness-slider-wrap input[type=range]{position:relative;z-index:1;width:100%;height:44px;padding:0;margin:0;border:0;cursor:ew-resize;touch-action:pan-y;}
+ .brightness-slider-wrap input[type=range]::-webkit-slider-runnable-track{height:5px;background:linear-gradient(90deg,#64dcff 0%,#64dcff var(--fill,70%),rgba(155,205,235,.34) var(--fill,70%),rgba(155,205,235,.34) 100%);border:1px solid rgba(163,229,255,.25);border-radius:100px}
+ .brightness-slider-wrap input[type=range]::-moz-range-track{height:5px;background:rgba(155,205,235,.34);border-radius:100px}
+ .brightness-slider-wrap input[type=range]::-moz-range-progress{height:5px;background:#64dcff;border-radius:100px}
+ .brightness-slider-wrap input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:36px;height:23px;margin-top:-10px;background:transparent;border:0;box-shadow:none;border-radius:10px}
+ .brightness-slider-wrap input[type=range]::-moz-range-thumb{width:36px;height:23px;border:0;background:transparent;border-radius:10px;box-shadow:none}
+ .brightness-slider-wrap output{z-index:2;left:18px;top:50%;transform:translate(-50%,-50%);display:flex;justify-content:center;align-items:center;width:35px;height:23px;padding:0;border:1.5px solid #a8edff;border-radius:9px;background:linear-gradient(150deg,#2065a0,#0e345d 80%);box-shadow:0 3px 11px rgba(0,7,23,.48),0 0 10px rgba(82,209,255,.28),inset 0 1px 0 rgba(250,255,255,.18);color:#fff;font-size:12px;font-weight:800;line-height:1;letter-spacing:.01em;font-variant-numeric:tabular-nums;pointer-events:none;user-select:none;white-space:nowrap;}
+ .brightness-slider-wrap:focus-within output{border-color:#fff;box-shadow:0 0 0 3px rgba(93,207,255,.26),0 0 17px rgba(82,209,255,.4)}
+ .brightness-controls{gap:11px;min-height:54px}
+ .brightness-icon{color:#d7f3ff;opacity:.95}
+ .copy .secondary.pause-inline{min-width:108px;background:rgba(34,105,160,.32);border:1px solid rgba(103,207,255,.5);border-radius:12px;font-weight:700}
+ .copy .secondary.pause-inline:hover{background:rgba(44,136,204,.45)}
+ /* Tooltip is physically BELOW pin and BEHIND the icon, overlapping only its point. */
+ .marker-layer{z-index:6}
+ .map-tooltip{z-index:10;transform:translateX(-50%);width:max-content;min-width:175px;max-width:min(255px,calc(100% - 12px));padding:12px 13px 11px;border-radius:14px;background:linear-gradient(160deg,rgba(7,28,57,.97),rgba(5,19,42,.96));border:1px solid rgba(135,210,255,.32);box-shadow:0 12px 32px rgba(0,0,0,.4),0 0 18px rgba(var(--accent-rgb),.1);pointer-events:none;}
+ .map-tooltip .tooltip-address{font-size:11px;line-height:1.5;color:#bbd9ef;margin-top:5px;white-space:normal}
+ .map-tooltip .tooltip-tag{font-size:11px;margin-top:7px}
+ .map-marker{z-index:7}
+ .map-marker.is-active,.map-marker:hover,.map-marker:focus-visible{z-index:12}
+ /* Desktop-height adaptive layout: never force 455px lists in short windows. */
+ @media (min-width:981px){
+   .shell{min-height:100svh}
+   main{align-items:stretch;min-height:0}
+   .copy{min-height:0;display:flex;flex-direction:column}
+   .school-columns{flex:1 1 auto;min-height:0}
+   .school-list{height:clamp(275px,calc((100svh - 355px)),500px);}
+   .map-side,.map-wrap{min-height:0;height:100%}
+   .copy .controls{flex:0 0 auto}
+ }
+ @media (min-width:981px) and (max-height:800px){
+   header{min-height:57px;padding-top:5px;padding-bottom:5px}
+   main{padding-top:5px;padding-bottom:7px}
+   .partner-heading{margin-bottom:11px}
+   .partner-title-row h1{font-size:clamp(35px,3vw,49px)}
+   .partner-count b{font-size:30px}
+   .partner-intro{margin-top:7px;line-height:1.5;font-size:clamp(11px,.9vw,14px)}
+   .school-group-title{font-size:clamp(17px,1.45vw,23px);margin-bottom:6px}
+   .school-list{height:clamp(245px,calc(100svh - 285px),440px);gap:5px}
+   .school{padding:2px 8px;font-size:clamp(14px,1.12vw,18px)}
+   .school-number{font-size:clamp(14px,1.1vw,18px)}
+   .copy .controls{margin-top:12px;padding-top:10px}
+ }
+ @media (min-width:981px) and (max-height:630px){
+   header{min-height:48px}
+   .ntnu-logo{height:34px;width:145px}
+   .identity-divider{height:28px}
+   .site-identity .brand{font-size:14px}
+   .nav-link{font-size:12px;padding:7px 5px}
+   main{padding-top:2px;padding-bottom:5px}
+   .partner-heading{margin-bottom:6px}
+   .partner-title-row h1{font-size:34px}
+   .partner-intro{margin-top:4px;font-size:11px;line-height:1.3}
+   .school-group-title{font-size:17px;margin-bottom:4px}
+   .school-list{height:clamp(180px,calc(100svh - 250px),350px);gap:4px}
+   .school{font-size:14px;padding:2px 6px}
+   .copy .controls{margin-top:7px;padding-top:5px}
+   .brightness-slider-wrap{height:42px}
+   .brightness-controls{min-height:42px}
+ }
+ @media(max-width:980px){
+   .map-tooltip{display:block!important}
+   .map-tooltip[hidden]{display:none!important}
+   .map-side{height:clamp(340px,60svh,560px)}
+ }
+ @media(max-width:550px){
+   .brightness-slider-wrap output{font-size:13px}
+   .map-tooltip{max-width:min(215px,calc(100% - 12px));min-width:155px}
+   .copy .secondary.pause-inline{min-width:76px}
+   .map-side{height:clamp(330px,55svh,480px)}
+ }
+
+
+ /* 2026-11 fine tune: larger school labels, compact glyphs and enlarged playback control */
+ .school{padding-left:6px;padding-right:6px;gap:7px}
+ .school.featured[data-school-id]{padding-left:6px}
+ .school > span:last-child{font-size:1.29em;font-weight:780;letter-spacing:-.018em}
+ .brightness-icon{flex:0 0 21.6px;width:21.6px;height:21.6px}
+ .brightness-icon svg{width:21.6px;height:21.6px}
+ .brightness-icon.sun-icon{flex-basis:24.8px;width:24.8px;height:24.8px}
+ .brightness-icon.sun-icon svg{width:24.8px;height:24.8px}
+ .copy .secondary.pause-inline{font-size:15px;min-width:128px;padding:10px 12px;line-height:1.15}
+ @media (max-width:1100px) and (min-width:981px){
+   .school{padding-left:4px;padding-right:4px;gap:5px}
+   .school.featured[data-school-id]{padding-left:4px}
+   .school > span:last-child{font-size:1.23em}
+   .copy .secondary.pause-inline{font-size:13.75px;min-width:116px;padding:9px 8px}
+ }
+ @media(max-width:550px){
+   .school{padding-left:3px;padding-right:3px;gap:3px}
+   .school > span:last-child{font-size:1.13em}
+   .brightness-icon{flex-basis:17.6px;width:17.6px;height:17.6px}
+   .brightness-icon svg{width:17.6px;height:17.6px}
+   .brightness-icon.sun-icon{flex-basis:19.2px;width:19.2px;height:19.2px}
+   .brightness-icon.sun-icon svg{width:19.2px;height:19.2px}
+   .copy .secondary.pause-inline{font-size:12.5px;min-width:96px;padding:8px 6px}
+ }
+
+ /* 2026-11-27: school names 150% of the previous edition, compact inset. */
+ .school{padding-left:3px!important;padding-right:3px!important;gap:4px!important}
+ .school.featured[data-school-id]{padding-left:3px!important}
+ .school > span:nth-child(2){font-size:1.548em;font-weight:800;letter-spacing:-.018em;white-space:nowrap;min-width:0}
+ .school-number{flex-shrink:0}
+ /* Retain the existing type and icon size; trim the button's chrome only. */
+ .copy .secondary.pause-inline{min-width:0;width:auto;min-height:0;flex:0 0 auto;padding:5px 6px;border-radius:9px;font-size:15px;line-height:1.15;white-space:nowrap}
+ @media (max-width:1100px) and (min-width:981px){
+   .school > span:nth-child(2){font-size:1.476em}
+   .copy .secondary.pause-inline{font-size:13.75px;padding:4px 5px}
+ }
+ @media(max-width:550px){
+   .school > span:nth-child(2){font-size:1.356em}
+   .copy .secondary.pause-inline{font-size:12.5px;padding:4px 4px}
+ }
+
+ /* The control icon is a vector: no font fallback or language-dependent glyph. */
+ .copy .secondary.pause-inline .glow-symbol{display:inline-flex;align-items:center;justify-content:center;width:12px;height:14px;vertical-align:-2px;flex:none;margin-right:3px}
+ .copy .secondary.pause-inline .glow-symbol svg{display:block;width:11px;height:13px;fill:currentColor}
+ .copy .secondary.pause-inline .glow-symbol .resume-triangle{display:none}
+ .copy .secondary.pause-inline.is-paused .glow-symbol .pause-bars{display:none}
+ .copy .secondary.pause-inline.is-paused .glow-symbol .resume-triangle{display:inline}
+ .copy .secondary.pause-inline .glow-label{font-family:inherit}
+ /* Three-language interface selector; stays at the far right of the masthead. */
+ .language-switcher{position:relative;flex:0 0 auto;z-index:30}
+ .language-trigger{display:flex;align-items:center;justify-content:center;width:39px;height:39px;padding:7px;border:1px solid rgba(139,211,255,.36);border-radius:11px;color:#e9f9ff;background:rgba(19,69,112,.35);cursor:pointer;transition:background .18s,border-color .18s}
+ .language-trigger:hover,.language-trigger:focus-visible,.language-trigger[aria-expanded="true"]{background:rgba(52,151,210,.38);border-color:#79dbff;outline:none}
+ .language-trigger svg{width:23px;height:23px;display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+ .language-menu{position:absolute;right:0;top:calc(100% + 8px);width:155px;padding:6px;display:grid;gap:2px;border:1px solid rgba(143,213,255,.4);border-radius:12px;background:#092443;box-shadow:0 15px 38px rgba(0,0,0,.48)}
+ .language-menu[hidden]{display:none!important}
+ .language-option{font-size:13px;line-height:1.4;font-weight:600;font-family:inherit;color:#d3eaf9;cursor:pointer;text-align:left;background:transparent;border:0;border-radius:7px;padding:10px 11px}
+ .language-option:hover,.language-option:focus-visible{background:rgba(88,178,238,.21);outline:none}
+ .language-option[aria-checked="true"]{background:rgba(62,173,224,.23);color:#fff}
+ .language-option[aria-checked="true"]::after{content:"✓";float:right;color:#74e5d8}
+ .site-nav{min-width:0}
+ @media(min-width:1181px){header{grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr) auto}.site-nav{gap:clamp(2px,.3vw,6px)}.nav-link{font-size:clamp(12px,.98vw,18px)}}
+ @media(max-width:1180px){.language-switcher{margin-left:auto}}
+ @media(max-width:550px){.site-nav{flex:1 1 auto}.language-trigger{width:35px;height:35px}.language-trigger svg{width:21px;height:21px}.nav-link{font-size:10px;padding:8px 5px}}
+ html[lang="en"] .school > span:nth-child(2){letter-spacing:-.025em}
+ /* Japanese glyphs must use a JP font, not Taiwanese Chinese font variants. */
+ html[lang="ja"]{font-family:"Noto Sans JP","Noto Sans CJK JP","Yu Gothic","YuGothic","Hiragino Kaku Gothic ProN","Meiryo",sans-serif}
+ html[lang="ja"] button,html[lang="ja"] input,html[lang="ja"] output{font-family:inherit}
+ html[lang="ja"] .school > span:nth-child(2){letter-spacing:-.025em}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="site-identity">
+      <img class="ntnu-logo" src="https://rcai.ntnu.edu.tw/wp-content/uploads/2026/09/ntnu.png" alt="國立臺灣師範大學 National Taiwan Normal University" referrerpolicy="no-referrer" />
+      <span class="identity-divider" aria-hidden="true"></span>
+      <div class="brand">大專校院AI人才培育協作輔導團<span> 北區服務窗口</span></div>
+    </div>
+    <nav class="site-nav" aria-label="網站主要導覽">
+      <button type="button" class="nav-link">最新消息</button>
+      <button type="button" class="nav-link">關於中心</button>
+      <button type="button" class="nav-link">AI能力圖像</button>
+      <button type="button" class="nav-link">共享課程</button>
+      <button type="button" class="nav-link">共享講座</button>
+    </nav>
+     <div class="language-switcher" id="languageSwitcher">
+       <button type="button" class="language-trigger" id="languageTrigger" aria-label="選擇語言" aria-haspopup="true" aria-expanded="false" aria-controls="languageMenu" title="語言 / Language / 言語">
+         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4"/><path d="M2.7 12h18.6M12 2.6c-3 2.7-4.6 5.9-4.6 9.4S9 18.7 12 21.4M12 2.6c3 2.7 4.6 5.9 4.6 9.4S15 18.7 12 21.4M5.2 6.3h13.6M5.2 17.7h13.6"/></svg>
+       </button>
+       <div class="language-menu" id="languageMenu" role="menu" aria-label="Language" hidden>
+         <button type="button" class="language-option" role="menuitemradio" data-lang="zh" aria-checked="true">中文</button>
+         <button type="button" class="language-option" role="menuitemradio" data-lang="en" aria-checked="false">English</button>
+         <button type="button" class="language-option" role="menuitemradio" data-lang="ja" aria-checked="false">日本語</button>
+       </div>
+     </div>
+  </header>
+  <main>
+    <section class="copy">
+      <div class="partner-heading">
+        <div class="partner-title-row"><h1>我們的<span>夥伴學校</span></h1><span class="partner-count"><b>14</b><small>所合作學校</small></span></div>
+        <p class="partner-intro">由<strong>國立臺灣師範大學</strong>作為「大專校院AI人才培育協作輔導團 北區服務窗口」，串聯<strong>6所公立、8所私立大學</strong>。</p>
+      </div>
+      <div class="school-columns" aria-label="夥伴學校依公私立分類">
+        <section class="school-group" aria-labelledby="public-schools-title">
+          <h2 class="school-group-title public" id="public-schools-title">公立大學 <span>｜</span> 6 所</h2>
+          <ol class="school-list public">
+              <li class="school" data-school-id="nccu" tabindex="0"><span class="school-number">01</span><span>國立政治大學</span></li>
+              <li class="school" data-school-id="ntu" tabindex="0"><span class="school-number">02</span><span>國立臺灣大學</span></li>
+              <li class="school featured" data-school-id="ntnu" tabindex="0"><span class="school-number">03</span><span>國立臺灣師範大學</span></li>
+              <li class="school" data-school-id="tnua" tabindex="0"><span class="school-number">04</span><span>國立臺北藝術大學</span></li>
+              <li class="school" data-school-id="ntue" tabindex="0"><span class="school-number">05</span><span>國立臺北教育大學</span></li>
+              <li class="school" data-school-id="utaipei" tabindex="0"><span class="school-number">06</span><span>臺北市立大學</span></li>
+          </ol>
+        </section>
+        <section class="school-group" aria-labelledby="private-schools-title">
+          <h2 class="school-group-title private" id="private-schools-title">私立大學 <span>｜</span> 8 所</h2>
+          <ol class="school-list private">
+              <li class="school" data-school-id="scu" tabindex="0"><span class="school-number">07</span><span>東吳大學</span></li>
+              <li class="school" data-school-id="pccu" tabindex="0"><span class="school-number">08</span><span>中國文化大學</span></li>
+              <li class="school" data-school-id="shu" tabindex="0"><span class="school-number">09</span><span>世新大學</span></li>
+              <li class="school" data-school-id="mcu" tabindex="0"><span class="school-number">10</span><span>銘傳大學</span></li>
+              <li class="school" data-school-id="usc" tabindex="0"><span class="school-number">11</span><span>實踐大學</span></li>
+              <li class="school" data-school-id="ttu" tabindex="0"><span class="school-number">12</span><span>大同大學</span></li>
+              <li class="school" data-school-id="tmu" tabindex="0"><span class="school-number">13</span><span>臺北醫學大學</span></li>
+              <li class="school" data-school-id="ukn" tabindex="0"><span class="school-number">14</span><span>康寧大學</span></li>
+          </ol>
+        </section>
+      </div>
+      <div class="controls">
+        <div class="brightness-controls" aria-label="地圖動態光效控制">
+          <span class="brightness-icon" title="柔和" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M20.6 5.4A11.5 11.5 0 1 0 26.6 24 11.8 11.8 0 0 1 20.6 5.4Z" fill="currentColor"/></svg>
+          </span>
+          <div class="brightness-slider-wrap">
+            <output id="intensityOut" for="intensity" aria-hidden="true">95</output>
+            <input id="intensity" type="range" min="15" max="100" value="95" aria-label="動態光芒強度">
+          </div>
+          <span class="brightness-icon sun-icon" title="明亮" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="6.1" fill="currentColor"/><path d="M16 1v5M16 26v5M1 16h5M26 16h5M5.4 5.4l3.6 3.6M23 23l3.6 3.6M26.6 5.4 23 9M9 23l-3.6 3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <button class="secondary pause-inline" id="pauseBtn" type="button" aria-pressed="false"><span class="glow-symbol" aria-hidden="true"><svg viewBox="0 0 12 14" focusable="false"><rect class="pause-bars" x="2" y="1.5" width="2.2" height="11" rx=".25"/><rect class="pause-bars" x="7.8" y="1.5" width="2.2" height="11" rx=".25"/><path class="resume-triangle" d="M2 1.5 L11 7 L2 12.5 Z"/></svg></span> <span class="glow-label">暫停光效</span></button>
+        </div>
+      </div>
+    </section>
+    <section class="map-side" aria-label="臺北市行政界線動態地圖">
+      <div class="map-wrap" id="mapWrap">
+        <canvas id="glowCanvas" role="img" aria-label="臺北市外框動態地圖，標示14所夥伴學校位置"></canvas>
+        <div id="markerLayer" class="marker-layer" aria-hidden="false"></div>
+        <div id="mapTooltip" class="map-tooltip" hidden></div>
+        <div id="mapStatus" class="map-status" aria-live="polite"></div>
+        <!-- 影像資料來源：內政部國土測繪中心 PHOTO2（https://maps.nlsc.gov.tw/） -->
+      </div>
+    </section>
+  </main>
+  <!-- 14 校色彩定位點：座標為公開地址所對應的概略校園位置；擠在一起的點由虛線連回原定位座標。 -->
+</div>
+
+<script>
+(()=>{
+'use strict';
+const COUNTY_URLS=[
+ 'https://geo.maderaojen.me/datasets/tw-counties/releases/v1/2026-08-07.1/data.geojson',
+ 'https://cdn.jsdelivr.net/gh/ronnywang/twgeojson@master/twcounty2010.3.json',
+ 'https://raw.githubusercontent.com/ronnywang/twgeojson/master/twcounty2010.3.json'
+];
+const SCHOOLS=[
+  {
+    "id": "nccu",
+    "number": "01",
+    "name": "國立政治大學",
+    "type": "公立大學",
+    "address": "116011 臺北市文山區指南路二段64號",
+    "lat": 24.9865,
+    "lon": 121.5766,
+    "color": "#56f0d0",
+    "rgb": "86,240,208",
+    "dx": 0,
+    "dy": 0
+  },
+  {
+    "id": "ntu",
+    "number": "02",
+    "name": "國立臺灣大學",
+    "type": "公立大學",
+    "address": "106319 臺北市羅斯福路四段1號",
+    "lat": 25.0173,
+    "lon": 121.5397,
+    "color": "#59d7ff",
+    "rgb": "89,215,255",
+    "dx": 0,
+    "dy": 0
+  },
+  {
+    "id": "ntnu",
+    "number": "03",
+    "name": "國立臺灣師範大學",
+    "type": "公立大學",
+    "address": "106308 臺北市大安區和平東路一段162號",
+    "lat": 25.0267,
+    "lon": 121.5286,
+    "color": "#63ff9c",
+    "rgb": "99,255,156",
+    "dx": -4,
+    "dy": 8
+  },
+  {
+    "id": "tnua",
+    "number": "04",
+    "name": "國立臺北藝術大學",
+    "type": "公立大學",
+    "address": "112301 臺北市北投區學園路1號",
+    "lat": 25.13406,
+    "lon": 121.47038,
+    "color": "#8ae4ff",
+    "rgb": "138,228,255",
+    "dx": 0,
+    "dy": 0
+  },
+  {
+    "id": "ntue",
+    "number": "05",
+    "name": "國立臺北教育大學",
+    "type": "公立大學",
+    "address": "106320 臺北市大安區和平東路二段134號",
+    "lat": 25.023,
+    "lon": 121.5437,
+    "color": "#8bffda",
+    "rgb": "139,255,218",
+    "dx": 12,
+    "dy": 12
+  },
+  {
+    "id": "utaipei",
+    "number": "06",
+    "name": "臺北市立大學",
+    "type": "公立大學",
+    "address": "100234 臺北市中正區愛國西路1號",
+    "lat": 25.0371,
+    "lon": 121.5088,
+    "color": "#98f3ff",
+    "rgb": "152,243,255",
+    "dx": -10,
+    "dy": -4
+  },
+  {
+    "id": "scu",
+    "number": "07",
+    "name": "東吳大學",
+    "type": "私立大學",
+    "address": "111002 臺北市士林區臨溪路70號",
+    "lat": 25.0979,
+    "lon": 121.5461,
+    "color": "#62b6ff",
+    "rgb": "98,182,255",
+    "dx": 10,
+    "dy": -4
+  },
+  {
+    "id": "pccu",
+    "number": "08",
+    "name": "中國文化大學",
+    "type": "私立大學",
+    "address": "11114 臺北市士林區華岡路55號",
+    "lat": 25.1374,
+    "lon": 121.5396,
+    "color": "#6f9cff",
+    "rgb": "111,156,255",
+    "dx": 0,
+    "dy": 0
+  },
+  {
+    "id": "shu",
+    "number": "09",
+    "name": "世新大學",
+    "type": "私立大學",
+    "address": "116 台北市文山區木柵路一段17巷1號",
+    "lat": 24.9887,
+    "lon": 121.5486,
+    "color": "#7f8dff",
+    "rgb": "127,141,255",
+    "dx": -12,
+    "dy": -12
+  },
+  {
+    "id": "mcu",
+    "number": "10",
+    "name": "銘傳大學",
+    "type": "私立大學",
+    "address": "11103 臺北市士林區中山北路五段250號",
+    "lat": 25.0865,
+    "lon": 121.5257,
+    "color": "#9b85ff",
+    "rgb": "155,133,255",
+    "dx": -10,
+    "dy": -10
+  },
+  {
+    "id": "usc",
+    "number": "11",
+    "name": "實踐大學",
+    "type": "私立大學",
+    "address": "104336 臺北市中山區大直街70號",
+    "lat": 25.084,
+    "lon": 121.5467,
+    "color": "#b47dff",
+    "rgb": "180,125,255",
+    "dx": 10,
+    "dy": 10
+  },
+  {
+    "id": "ttu",
+    "number": "12",
+    "name": "大同大學",
+    "type": "私立大學",
+    "address": "104327 臺北市中山區中山北路三段40號",
+    "lat": 25.0661,
+    "lon": 121.5249,
+    "color": "#d17cff",
+    "rgb": "209,124,255",
+    "dx": 0,
+    "dy": -10
+  },
+  {
+    "id": "tmu",
+    "number": "13",
+    "name": "臺北醫學大學",
+    "type": "私立大學",
+    "address": "110301 臺北市信義區吳興街250號",
+    "lat": 25.0274,
+    "lon": 121.562,
+    "color": "#ff7cc7",
+    "rgb": "255,124,199",
+    "dx": 16,
+    "dy": 0
+  },
+  {
+    "id": "ukn",
+    "number": "14",
+    "name": "康寧大學",
+    "type": "私立大學",
+    "address": "114 臺北市內湖區康寧路三段75巷137號",
+    "lat": 25.0847,
+    "lon": 121.5946,
+    "color": "#ff8f8f",
+    "rgb": "255,143,143",
+    "dx": 0,
+    "dy": 0
+  }
+];
+
+ // UI language is chosen from the browser/OS preferred languages on every fresh load.
+ // Unsupported languages (including other regional languages) default to English.
+ const LANG_PACKS={
+   zh:{pageTitle:'大專校院AI人才培育協作輔導團 北區服務窗口',brand:'大專校院AI人才培育協作輔導團',brandAccent:' 北區服務窗口',nav:['最新消息','關於中心','AI能力圖像','共享課程','共享講座'],heading:'我們的',headingAccent:'夥伴學校',partnerCount:'所合作學校',introBefore:'由',introAfter:'作為「大專校院AI人才培育協作輔導團 北區服務窗口」，串聯',introCount:'6所公立、8所私立大學',introEnd:'。',public:'公立大學',private:'私立大學',unit:'所',pause:'Ⅱ 暫停光效',resume:'▶ 繼續光效',language:'選擇語言',navAria:'網站主要導覽',listAria:'夥伴學校依公私立分類',brightnessAria:'地圖動態光效控制',sliderAria:'動態光芒強度',soft:'柔和',bright:'明亮',mapAria:'臺北市行政界線動態地圖',canvasAria:'臺北市外框動態地圖，標示14所夥伴學校位置',mapLoaded:'已載入臺北市外框、14 校定位與 PHOTO2 正射影像服務',mapError:'地圖資料載入失敗｜請確認網路連線'},
+   en:{pageTitle:'AI Talent Collaboration | Northern Taiwan Service Hub',brand:'AI Talent Development Network',brandAccent:' Northern Service Hub',nav:['News','About','AI Skills','Courses','Events'],heading:'Our',headingAccent:'Partner Universities',partnerCount:'Partners',introBefore:'Led by ',introAfter:' as the Northern Service Hub for AI Talent Development, connecting ',introCount:'6 public and 8 private universities',introEnd:'.',public:'Public Univ.',private:'Private Univ.',unit:'',pause:'Ⅱ Pause Glow',resume:'▶ Resume Glow',language:'Select language',navAria:'Main navigation',listAria:'Partner universities by sector',brightnessAria:'Map glow settings',sliderAria:'Map glow intensity',soft:'Soft',bright:'Bright',mapAria:'Interactive Taipei City map',canvasAria:'Animated Taipei City map with 14 partner universities',mapLoaded:'Taipei boundary, 14 locations and PHOTO2 imagery loaded',mapError:'Map unavailable | Check your internet connection'},
+   ja:{pageTitle:'大学AI人材育成連携支援団 北部サービス窓口',brand:'大学AI人材育成連携支援団',brandAccent:' 北部サービス窓口',nav:['最新情報','センター紹介','AI能力','共同科目','共同講座'],heading:'私たちの',headingAccent:'連携大学',partnerCount:'連携校',introBefore:'',introAfter:'が「大学AI人材育成連携支援団 北部サービス窓口」として、',introCount:'国公立6校・私立8校',introEnd:'をつなぎます。',public:'国公立大学',private:'私立大学',unit:'校',pause:'Ⅱ 光を停止',resume:'▶ 光を再開',language:'言語を選択',navAria:'メインナビゲーション',listAria:'連携大学の設置区分',brightnessAria:'地図の光量調整',sliderAria:'光の強さ',soft:'弱',bright:'強',mapAria:'台北市インタラクティブ地図',canvasAria:'14大学の位置を示す台北市のアニメーション地図',mapLoaded:'台北市の境界・14大学・PHOTO2画像を読み込みました',mapError:'地図を読み込めません｜通信環境をご確認ください'}
+ };
+ const SCHOOL_I18N={
+  nccu:{en:['NCCU','National Chengchi University','No. 64, Sec. 2, Zhinan Rd., Wenshan Dist., Taipei City 116011, Taiwan'],ja:['政大','国立政治大学','台湾 台北市文山区指南路2段64号']},
+  ntu:{en:['NTU','National Taiwan University','No. 1, Sec. 4, Roosevelt Rd., Taipei City 106319, Taiwan'],ja:['台湾大','国立台湾大学','台湾 台北市大安区羅斯福路4段1号']},
+  ntnu:{en:['NTNU','National Taiwan Normal University','No. 162, Sec. 1, Heping E. Rd., Da’an Dist., Taipei City 106308, Taiwan'],ja:['台湾師大','国立台湾師範大学','台湾 台北市大安区和平東路1段162号']},
+  tnua:{en:['TNUA','Taipei National University of the Arts','No. 1, Xueyuan Rd., Beitou Dist., Taipei City 112301, Taiwan'],ja:['台北芸大','国立台北芸術大学','台湾 台北市北投区学園路1号']},
+  ntue:{en:['NTUE','National Taipei University of Education','No. 134, Sec. 2, Heping E. Rd., Da’an Dist., Taipei City 106320, Taiwan'],ja:['台北教育大','国立台北教育大学','台湾 台北市大安区和平東路2段134号']},
+  utaipei:{en:['UTaipei','University of Taipei','No. 1, Aiguo W. Rd., Zhongzheng Dist., Taipei City 100234, Taiwan'],ja:['台北市立大','台北市立大学','台湾 台北市中正区愛国西路1号']},
+  scu:{en:['SCU','Soochow University','No. 70, Linxi Rd., Shilin Dist., Taipei City 111002, Taiwan'],ja:['東呉大','東呉大学','台湾 台北市士林区臨渓路70号']},
+  pccu:{en:['PCCU','Chinese Culture University','No. 55, Hwa-Kang Rd., Shilin Dist., Taipei City 11114, Taiwan'],ja:['文化大','中国文化大学','台湾 台北市士林区華岡路55号']},
+  shu:{en:['SHU','Shih Hsin University','No. 1, Ln. 17, Sec. 1, Muzha Rd., Wenshan Dist., Taipei City 116, Taiwan'],ja:['世新大','世新大学','台湾 台北市文山区木柵路1段17巷1号']},
+  mcu:{en:['MCU','Ming Chuan University','No. 250, Sec. 5, Zhongshan N. Rd., Shilin Dist., Taipei City 11103, Taiwan'],ja:['銘伝大','銘伝大学','台湾 台北市士林区中山北路5段250号']},
+  usc:{en:['USC','Shih Chien University','No. 70, Dazhi St., Zhongshan Dist., Taipei City 104336, Taiwan'],ja:['実践大','実践大学','台湾 台北市中山区大直街70号']},
+  ttu:{en:['TTU','Tatung University','No. 40, Sec. 3, Zhongshan N. Rd., Zhongshan Dist., Taipei City 104327, Taiwan'],ja:['大同大','大同大学','台湾 台北市中山区中山北路3段40号']},
+  tmu:{en:['TMU','Taipei Medical University','No. 250, Wuxing St., Xinyi Dist., Taipei City 110301, Taiwan'],ja:['台北医大','台北医学大学','台湾 台北市信義区呉興街250号']},
+  ukn:{en:['UKN','University of Kang Ning','No. 137, Ln. 75, Sec. 3, Kangning Rd., Neihu Dist., Taipei City 114, Taiwan'],ja:['康寧大','康寧大学','台湾 台北市内湖区康寧路3段75巷137号']}
+ };
+ function detectLanguage(){
+   const preferred=navigator.language||navigator.languages?.[0]||'';
+   const primary=String(preferred).toLowerCase().split('-')[0];
+   if(primary==='zh'||primary==='en'||primary==='ja')return primary;
+   return 'en';
+ }
+ let currentLanguage=detectLanguage();
+ function schoolName(s,full=false){const data=SCHOOL_I18N[s.id]?.[currentLanguage];return data?((full||currentLanguage==='ja')?data[1]:data[0]):s.name;}
+ function schoolAddress(s){return SCHOOL_I18N[s.id]?.[currentLanguage]?.[2]||s.address;}
+ function schoolType(s){return LANG_PACKS[currentLanguage][s.type==='公立大學'?'public':'private'];}
+ function renderLanguage(){
+   const t=LANG_PACKS[currentLanguage];
+   document.documentElement.lang=currentLanguage==='zh'?'zh-Hant':currentLanguage;
+   document.title=t.pageTitle;
+   document.querySelector('.brand').innerHTML='';
+   document.querySelector('.brand').append(document.createTextNode(t.brand));
+   const accent=document.createElement('span');accent.textContent=t.brandAccent;document.querySelector('.brand').append(accent);
+   document.querySelectorAll('.nav-link').forEach((el,i)=>el.textContent=t.nav[i]);
+   document.querySelector('.site-nav').setAttribute('aria-label',t.navAria);
+   document.querySelector('.partner-title-row h1').innerHTML='';
+   document.querySelector('.partner-title-row h1').append(document.createTextNode(t.heading));
+   const headAccent=document.createElement('span');headAccent.textContent=t.headingAccent;document.querySelector('.partner-title-row h1').append(headAccent);
+   document.querySelector('.partner-count small').textContent=t.partnerCount;
+   const intro=document.querySelector('.partner-intro');intro.replaceChildren();
+   const leader=document.createElement('strong');leader.textContent=schoolName(schoolMap.get('ntnu'),true);
+   const count=document.createElement('strong');count.textContent=t.introCount;
+   intro.append(document.createTextNode(t.introBefore),leader,document.createTextNode(t.introAfter),count,document.createTextNode(t.introEnd));
+   document.getElementById('public-schools-title').innerHTML='';
+   document.getElementById('private-schools-title').innerHTML='';
+   for(const [id,label,num] of [['public-schools-title',t.public,'6'],['private-schools-title',t.private,'8']]){
+     const el=document.getElementById(id);const sep=document.createElement('span');sep.textContent='｜';el.append(document.createTextNode(label+' '),sep,document.createTextNode(' '+num+(t.unit?' '+t.unit:'')));
+   }
+   document.querySelector('.school-columns').setAttribute('aria-label',t.listAria);
+   schoolNodes.forEach(node=>{
+     const school=schoolMap.get(node.dataset.schoolId);if(!school)return;
+     node.querySelector('span:nth-child(2)').textContent=schoolName(school);
+     node.title=schoolName(school,true)+' | '+schoolAddress(school);
+     node.setAttribute('aria-label',schoolName(school,true));
+   });
+   for(const [id,btn] of markerMap){const school=schoolMap.get(id);btn.setAttribute('aria-label',schoolName(school,true)+', '+schoolAddress(school));}
+   if(activeSchoolId){const school=schoolMap.get(activeSchoolId),marker=markerMap.get(activeSchoolId);if(school&&marker)positionTooltip(marker,school);}
+   document.querySelector('.brightness-controls').setAttribute('aria-label',t.brightnessAria);
+   document.querySelector('#intensity').setAttribute('aria-label',t.sliderAria);
+   document.querySelector('.brightness-icon').title=t.soft;
+   document.querySelector('.sun-icon').title=t.bright;
+   document.querySelector('.map-side').setAttribute('aria-label',t.mapAria);
+   canvas.setAttribute('aria-label',t.canvasAria);
+   document.getElementById('languageTrigger').setAttribute('aria-label',t.language);
+   setPaused(paused);
+   if(note.dataset.status)note.textContent=t[note.dataset.status];
+   document.querySelectorAll('.language-option').forEach(el=>el.setAttribute('aria-checked',String(el.dataset.lang===currentLanguage)));
+   fitSchoolNames();
+ }
+ const languageTrigger=document.getElementById('languageTrigger');
+ const languageMenu=document.getElementById('languageMenu');
+ function closeLanguageMenu(){languageMenu.hidden=true;languageTrigger.setAttribute('aria-expanded','false');}
+ languageTrigger.addEventListener('click',()=>{languageMenu.hidden=!languageMenu.hidden;languageTrigger.setAttribute('aria-expanded',String(!languageMenu.hidden));});
+ languageMenu.querySelectorAll('.language-option').forEach(option=>option.addEventListener('click',()=>{currentLanguage=option.dataset.lang;renderLanguage();closeLanguageMenu();languageTrigger.focus();}));
+ document.addEventListener('pointerdown',event=>{if(!document.getElementById('languageSwitcher').contains(event.target))closeLanguageMenu();});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!languageMenu.hidden){closeLanguageMenu();languageTrigger.focus();}});
+
+let rings=[], boundaryIsOfficial=false;
+const map=document.getElementById('mapWrap'), canvas=document.getElementById('glowCanvas');
+const markerLayer=document.getElementById('markerLayer');
+const tooltip=document.getElementById('mapTooltip');
+const ctx=canvas.getContext('2d',{alpha:true});
+const note=document.getElementById('mapStatus');
+const slider=document.getElementById('intensity'), out=document.getElementById('intensityOut');
+const pauseBtn=document.getElementById('pauseBtn');
+const schoolNodes=[...document.querySelectorAll('.school[data-school-id]')];
+const schoolMap=new Map(SCHOOLS.map(s=>[s.id,s]));
+const markerMap=new Map();
+let width=0,height=0,dpr=1,scale=1,center=[0,0],screenRings=[],samples=[];
+let intensity=.95,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,time=0,lastFrame=0,active=true;
+let activeSchoolId=null;
+function mxy(p){let lon=p[0],lat=Math.max(-85,Math.min(85,p[1]))*Math.PI/180;
+ return [(lon+180)/360,(1-Math.asinh(Math.tan(lat))/Math.PI)/2];}
+function getRings(feature){
+ const g=feature&&feature.geometry;if(!g)return [];
+ const polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];
+ return polys.map(p=>p[0]).filter(r=>Array.isArray(r)&&r.length>3)
+   .map(r=>r.map(pt=>[Number(pt[0]),Number(pt[1])]).filter(pt=>pt.every(Number.isFinite)));
+}
+function findTaipei(data){
+ const features=data.type==='FeatureCollection'?data.features:[data];
+ return features.find(f=>{
+   const prop=f.properties||{};
+   return Object.values(prop).some(v=>typeof v==='string' && (/^(臺北市|台北市|Taipei City|Taipei)$/i.test(v.trim())));
+ });
+}
+function chooseBounds(){
+ const pts=rings.flatMap(r=>r.map(mxy));
+ if(!pts.length)return;
+ let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+ for(const p of pts){if(p[0]<minX)minX=p[0];if(p[0]>maxX)maxX=p[0];if(p[1]<minY)minY=p[1];if(p[1]>maxY)maxY=p[1];}
+ center=[(minX+maxX)/2,(minY+maxY)/2];
+ scale=Math.min((width-44)/(maxX-minX),(height-44)/(maxY-minY));
+ if(!Number.isFinite(scale)||scale<=0)scale=900000;
+}
+function project(pt){const p=mxy(pt);return [width/2+(p[0]-center[0])*scale,height/2+(p[1]-center[1])*scale]}
+function pathOf(r){ctx.beginPath();r.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath()}
+function aroundAll(fn){screenRings.forEach(r=>{if(r.length>2){pathOf(r);fn()}})}
+function pointAt(d,tab){
+ let x=((d%tab.len)+tab.len)%tab.len;
+ let lo=0,hi=tab.dist.length-1;
+ while(lo+1<hi){const m=(lo+hi)>>1;if(tab.dist[m]<x)lo=m;else hi=m;}
+ const den=tab.dist[hi]-tab.dist[lo]||1,rr=(x-tab.dist[lo])/den;
+ const a=tab.pts[lo],b=tab.pts[hi];return [a[0]+(b[0]-a[0])*rr,a[1]+(b[1]-a[1])*rr];
+}
+function trail(tab,head,colorIndex){
+ const L=tab.len;if(!L)return;
+ const tail=Math.min(110,L*.19),steps=42;
+ const colors=[[114,239,255],[76,157,255],[177,241,252]];
+ const c=colors[colorIndex%3];
+ for(let j=steps-1;j>=1;j--){
+  const t0=(j-1)/steps,t1=j/steps;
+  const a=pointAt(head-t1*tail,tab),b=pointAt(head-t0*tail,tab);
+  const alpha=Math.pow(1-t0,2.2)*intensity;
+  ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);
+  ctx.lineCap='round';ctx.strokeStyle=`rgba(${c.join(',')},${.9*alpha})`;
+  ctx.lineWidth=1.2+(1-t0)*3.9;
+  ctx.shadowBlur=7+(1-t0)*21;ctx.shadowColor=`rgba(${c.join(',')},${Math.min(1,alpha)})`;
+  ctx.stroke();
+ }
+ const p=pointAt(head,tab),rad=8+12*intensity;
+ ctx.shadowBlur=0;ctx.globalAlpha=1;
+ let g=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],rad);
+ g.addColorStop(0,`rgba(255,255,255,${.88*intensity})`);
+ g.addColorStop(.12,`rgba(196,248,255,${.9*intensity})`);
+ g.addColorStop(.32,`rgba(99,223,255,${.46*intensity})`);
+ g.addColorStop(1,'rgba(40,129,255,0)');
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(p[0],p[1],rad,0,Math.PI*2);ctx.fill();
+}
+// NLSC PHOTO2: official Web Mercator WMTS true-color orthophotos.
+// Tile syntax: /PHOTO2/default/EPSG:3857/{zoom}/{row}/{column}
+// No API key; live online image service, not an embedded/repackaged cache.
+const tileCache=new Map();
+let terrainZoom=11,terrainTileRange=null;
+function tileURL(z,x,y){
+ return `https://wmts.nlsc.gov.tw/wmts/PHOTO2/default/EPSG:3857/${z}/${y}/${x}`;
+}
+function requestTerrainTiles(){
+ if(!rings.length||!width||!height)return;
+ const pts=rings.flatMap(r=>r.map(mxy));
+ const minX=Math.min(...pts.map(p=>p[0])),maxX=Math.max(...pts.map(p=>p[0]));
+ const minY=Math.min(...pts.map(p=>p[1])),maxY=Math.max(...pts.map(p=>p[1]));
+ terrainZoom=Math.max(10,Math.min(13,Math.round(Math.log2(scale/256))));
+ const n=2**terrainZoom;
+ const a=Math.floor(minX*n),b=Math.floor(maxX*n),c=Math.floor(minY*n),d=Math.floor(maxY*n);
+ terrainTileRange={a,b,c,d,n};
+ for(let x=a;x<=b;x++)for(let y=c;y<=d;y++){
+   const k=`${terrainZoom}/${x}/${y}`;
+   if(tileCache.has(k))continue;
+   const tile={loaded:false,failed:false,img:new Image()};
+   tileCache.set(k,tile);
+   tile.img.onload=()=>{tile.loaded=true;draw()};
+   tile.img.onerror=()=>{tile.failed=true;console.warn('正射影像圖磚載入失敗',k);draw()};
+   tile.img.src=tileURL(terrainZoom,x,y);
+ }
+}
+function paintTerrain(){
+ if(!screenRings.length)return;
+ ctx.save();
+ // Clip the actual orthophotos to the geographic OUTER boundary of Taipei City.
+ ctx.beginPath();
+ screenRings.forEach(r=>{if(r.length>2){r.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath()}});
+ ctx.clip('evenodd');
+ // Rich forest-colored underlying treatment while imagery tiles are loading.
+ const base=ctx.createLinearGradient(0,0,width,height);
+ base.addColorStop(0,'#1e593e');base.addColorStop(.40,'#285d3d');
+ base.addColorStop(.75,'#163f42');base.addColorStop(1,'#123a3b');
+ ctx.fillStyle=base;ctx.fillRect(0,0,width,height);
+ if(terrainTileRange){
+   const {a,b,c,d,n}=terrainTileRange;
+   ctx.save();
+   // Forests stay emerald; urban basin retains the natural photographic texture.
+   ctx.filter='saturate(1.42) contrast(1.10) brightness(.93)';
+   const sz=scale/n;
+   for(let x=a;x<=b;x++)for(let y=c;y<=d;y++){
+     const tile=tileCache.get(`${terrainZoom}/${x}/${y}`);
+     if(!tile?.loaded)continue;
+     const sx=width/2+(x/n-center[0])*scale;
+     const sy=height/2+(y/n-center[1])*scale;
+     try{ctx.drawImage(tile.img,sx,sy,sz+.45,sz+.45)}catch(e){console.warn('圖磚繪製失敗',e)}
+   }
+   ctx.restore();
+ }
+ // A subtle deep-blue/teal wash makes imagery blend into the site's theme.
+ ctx.fillStyle='rgba(2,34,45,.13)';ctx.fillRect(0,0,width,height);
+ ctx.restore();
+}
+
+
+function draw(){
+ if(!width||!height)return;
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);
+ if(!screenRings.length)return;
+ paintTerrain();
+ ctx.save();ctx.globalCompositeOperation='screen';
+ aroundAll(()=>{const a=.06+(.02*Math.sin(time*.7));ctx.fillStyle=`rgba(20,160,242,${a*intensity})`;ctx.fill()});
+ for(const [lineWidth,opacity,blur] of [[18,.17,23],[8,.23,16],[3,.64,9],[1.15,.8,3]]){
+   aroundAll(()=>{ctx.shadowBlur=blur;ctx.shadowColor=`rgba(74,213,255,${Math.min(1,opacity+0.25)})`;
+     ctx.strokeStyle=`rgba(106,224,255,${opacity*intensity})`;ctx.lineWidth=lineWidth;ctx.stroke();});
+ }
+ for(const r of screenRings){
+   pathOf(r);ctx.shadowBlur=0;ctx.strokeStyle=`rgba(217,252,255,${.52*intensity})`;
+   ctx.lineWidth=.85;ctx.stroke();
+ }
+ for(let i=0;i<samples.length;i++){
+   const tab=samples[i];if(tab.len<10)continue;
+   for(let n=0;n<3;n++){
+     const t=time*(.038+n*.004)+(n/3)+i*.23;
+     trail(tab,(t%1)*tab.len,n);
+   }
+ }
+ ctx.restore();
+}
+function resize(){
+ const rect=map.getBoundingClientRect();width=Math.round(rect.width);height=Math.round(rect.height);
+ if(!width||!height)return;
+ dpr=Math.min(2,devicePixelRatio||1);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+ canvas.style.width=width+'px';canvas.style.height=height+'px';
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ recalibrate();draw();
+}
+function recalibrate(){
+ if(!width||!height||!rings.length)return;
+ chooseBounds();screenRings=rings.map(r=>r.map(project));
+ samples=screenRings.map(r=>{
+  let all=[r[0]],dist=[0];
+  for(let i=1;i<=r.length;i++){
+    const a=r[i-1],b=r[i%r.length];const len=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    const pieces=Math.max(1,Math.ceil(len/3));
+    for(let j=1;j<=pieces;j++){
+      all.push([a[0]+(b[0]-a[0])*j/pieces,a[1]+(b[1]-a[1])*j/pieces]);
+      dist.push(dist[dist.length-1]+len/pieces);
+    }
+  }
+  return {pts:all,dist,len:dist.at(-1)};
+ });
+ updateMarkerPositions();
+ requestTerrainTiles();
+}
+function makeMarker(school){
+  const btn=document.createElement('button');
+  btn.type='button';
+  btn.className='map-marker';
+  btn.dataset.schoolId=school.id;
+  btn.style.setProperty('--accent', school.color);
+  btn.style.setProperty('--accent-rgb', school.rgb);
+  btn.setAttribute('aria-label', `${schoolName(school,true)}，${schoolAddress(school)}`);
+  btn.innerHTML=`<svg viewBox="0 0 28 38" aria-hidden="true"><ellipse class="pin-shadow" cx="14" cy="34.4" rx="5.7" ry="2.2"></ellipse><path class="pin-fill" d="M14 1.2c-7.02 0-12.7 5.68-12.7 12.7 0 3.1 1.1 5.96 2.95 8.19L14 36.6l9.75-14.5a12.65 12.65 0 0 0 2.95-8.2C26.7 6.88 21.02 1.2 14 1.2Z"></path><circle class="pin-core" cx="14" cy="13.9" r="5.45"></circle><circle class="pin-ring" cx="14" cy="13.9" r="6.6"></circle></svg>`;
+  btn.addEventListener('mouseenter', ()=>setActiveSchool(school.id, true));
+  btn.addEventListener('focus', ()=>setActiveSchool(school.id, true));
+  btn.addEventListener('mouseleave', clearActiveSchool);
+  btn.addEventListener('blur', clearActiveSchool);
+  return btn;
+}
+const markerAnchors=new Map();
+const leaderMap=new Map();
+let leaderSvg=null;
+function createLeaderSvg(){
+  if(leaderSvg)return;
+  const NS='http://www.w3.org/2000/svg';
+  leaderSvg=document.createElementNS(NS,'svg');
+  leaderSvg.classList.add('marker-leader-svg');
+  leaderSvg.setAttribute('aria-hidden','true');
+  markerLayer.prepend(leaderSvg);
+  for(const school of SCHOOLS){
+    const group=document.createElementNS(NS,'g');
+    group.classList.add('marker-leader-group');
+    group.setAttribute('data-school-id',school.id);
+    group.style.setProperty('--accent',school.color);
+    const path=document.createElementNS(NS,'line');
+    path.classList.add('marker-leader-line');
+    const end=document.createElementNS(NS,'circle');
+    end.classList.add('marker-leader-end');
+    end.setAttribute('r','3.3');
+    group.append(path,end);
+    leaderSvg.appendChild(group);
+    leaderMap.set(school.id,{group,path,end});
+  }
+}
+function ensureMarkers(){
+  if(markerMap.size)return;
+  createLeaderSvg();
+  for(const school of SCHOOLS){
+    const marker=makeMarker(school);
+    markerMap.set(school.id,marker);
+    markerLayer.appendChild(marker);
+  }
+}
+/* Keep an address-accurate map anchor and separate only the *display* pin.
+   Responsive repulsion prevents collisions while a short leader reconnects
+   displaced pins to their geographic reference coordinate. */
+function distributePins(layout){
+  const w=width,h=height;
+  const nodes=layout.map((e,i)=>({...e,i,
+    x:e.anchorX+(e.dx||0),y:e.anchorY+(e.dy||0),
+    vx:0,vy:0
+  }));
+  const marginX=21, marginY=28;
+  const separationX=37, separationY=49;
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+  // Deterministic collision solver: spring forces preserve location, while
+  // repulsion accounts for the actual pin bounding rectangles.
+  for(let step=0;step<175;step++){
+    for(const n of nodes){
+      n.vx+=(n.anchorX-n.x)*.014;
+      n.vy+=(n.anchorY-n.y)*.014;
+    }
+    for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+      const a=nodes[i], b=nodes[j];
+      let dx=b.x-a.x, dy=b.y-a.y;
+      if(Math.abs(dx)>=separationX||Math.abs(dy)>=separationY)continue;
+      const ox=separationX-Math.abs(dx),oy=separationY-Math.abs(dy);
+      // Prefer whichever axis requires the least relative correction;
+      // deterministic tiebreaks avoid jitter across window resizes.
+      if(ox/separationX < oy/separationY){
+        const sign=Math.abs(dx)<.1?(i+j)%2?1:-1:Math.sign(dx);
+        const push=Math.min(3.7,ox*.24)+.1;
+        a.vx-=sign*push;b.vx+=sign*push;
+      }else{
+        const sign=Math.abs(dy)<.1?(i+j)%2?1:-1:Math.sign(dy);
+        const push=Math.min(4.4,oy*.24)+.1;
+        a.vy-=sign*push;b.vy+=sign*push;
+      }
+    }
+    for(const n of nodes){
+      n.vx*=.69;n.vy*=.69;
+      n.x=clamp(n.x+n.vx,marginX,w-marginX);
+      n.y=clamp(n.y+n.vy,marginY,h-marginY);
+    }
+  }
+  // Final strict separation pass. Never relocate geographic coordinates.
+  for(let step=0;step<32;step++){
+    let any=false;
+    for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+      const a=nodes[i],b=nodes[j],dx=b.x-a.x,dy=b.y-a.y;
+      if(Math.abs(dx)>=separationX||Math.abs(dy)>=separationY)continue;
+      any=true;
+      const ox=separationX-Math.abs(dx)+.2,oy=separationY-Math.abs(dy)+.2;
+      if(ox/separationX<oy/separationY){
+        const dir=dx===0?((i+j)%2?1:-1):Math.sign(dx);
+        a.x=clamp(a.x-dir*ox/2,marginX,w-marginX);
+        b.x=clamp(b.x+dir*ox/2,marginX,w-marginX);
+      }else{
+        const dir=dy===0?((i+j)%2?1:-1):Math.sign(dy);
+        a.y=clamp(a.y-dir*oy/2,marginY,h-marginY);
+        b.y=clamp(b.y+dir*oy/2,marginY,h-marginY);
+      }
+    }
+    if(!any)break;
+  }
+  return nodes;
+}
+function updateMarkerPositions(){
+  ensureMarkers();
+  leaderSvg?.setAttribute('viewBox',`0 0 ${width} ${height}`);
+  const layout=[];
+  for(const school of SCHOOLS){
+    const marker=markerMap.get(school.id);
+    if(!marker)continue;
+    if(!rings.length){marker.hidden=true;leaderMap.get(school.id).group.style.display='none';continue;}
+    const [x,y]=project([school.lon,school.lat]);
+    markerAnchors.set(school.id,{x,y});
+    layout.push({id:school.id,anchorX:x,anchorY:y,dx:school.dx||0,dy:school.dy||0});
+  }
+  for(const point of distributePins(layout)){
+    const marker=markerMap.get(point.id);
+    if(!marker)continue;
+    marker.hidden=false;
+    marker.style.left=point.x.toFixed(2)+'px';
+    marker.style.top=point.y.toFixed(2)+'px';
+    const {group,path,end}=leaderMap.get(point.id);
+    const distance=Math.hypot(point.x-point.anchorX,point.y-point.anchorY);
+    const useLeader=distance>=12;
+    group.style.display=useLeader?'':'none';
+    path.setAttribute('x1',point.anchorX.toFixed(2));path.setAttribute('y1',point.anchorY.toFixed(2));
+    path.setAttribute('x2',point.x.toFixed(2));path.setAttribute('y2',point.y.toFixed(2));
+    end.setAttribute('cx',point.anchorX.toFixed(2));end.setAttribute('cy',point.anchorY.toFixed(2));
+  }
+  if(activeSchoolId){const school=schoolMap.get(activeSchoolId),marker=markerMap.get(activeSchoolId);if(marker&&school)positionTooltip(marker,school);}
+}
+function positionTooltip(target, school){
+  tooltip.hidden=false;
+  tooltip.style.setProperty('--accent', school.color);
+  tooltip.style.setProperty('--accent-rgb', school.rgb);
+  // 保留校本部完整地址，但不顯示「校本部地址」多餘標籤。
+  tooltip.innerHTML=`<strong>${schoolName(school,true)}</strong><div class="tooltip-address">${schoolAddress(school)}</div><div class="tooltip-tag"><span class="tooltip-dot"></span>${schoolType(school)}</div>`;
+  // 卡片在圖釘下方，略微與圖釘的尖端重疊。水平位置避免溢出地圖。
+  const x=parseFloat(target.style.left||0), y=parseFloat(target.style.top||0);
+  const half=tooltip.offsetWidth/2;
+  tooltip.style.left=Math.max(half+6,Math.min(width-half-6,x))+'px';
+  tooltip.style.top=Math.max(0,y+2)+'px';
+  // 若靠近底部，允許資訊卡在地圖外側完整呈現。
+}
+function hideTooltip(){tooltip.hidden=true;}
+function setActiveSchool(id, fromMarker=false){
+  activeSchoolId=id;
+  for(const node of schoolNodes) node.classList.toggle('is-active', node.dataset.schoolId===id);
+  for(const [mid, marker] of markerMap) marker.classList.toggle('is-active', mid===id);
+  for(const [mid, leader] of leaderMap) leader.group.classList.toggle('is-active', mid===id);
+  const school=schoolMap.get(id);
+  if(!school) return;
+  if(fromMarker){
+    const marker=markerMap.get(id); if(marker) positionTooltip(marker, school);
+  } else {
+    const marker=markerMap.get(id); if(marker) positionTooltip(marker, school);
+  }
+}
+function clearActiveSchool(){
+  activeSchoolId=null;
+  for(const node of schoolNodes) node.classList.remove('is-active');
+  for(const marker of markerMap.values()) marker.classList.remove('is-active');
+  for(const leader of leaderMap.values()) leader.group.classList.remove('is-active');
+  hideTooltip();
+}
+function fitSchoolNames(){
+  schoolNodes.forEach(row=>{
+    const label=row.querySelector('span:nth-child(2)');
+    if(!label)return;
+    label.style.fontSize='';
+    const computed=getComputedStyle(label);
+    const intended=parseFloat(computed.fontSize);
+    const labelLeft=label.getBoundingClientRect().left;
+    const maxRight=row.getBoundingClientRect().right-22; // Reserve the color indicator.
+    const available=Math.max(25,maxRight-labelLeft);
+    const required=label.scrollWidth;
+    if(required>available){
+      label.style.fontSize=Math.max(11,intended*available/required*.985).toFixed(2)+'px';
+    }
+  });
+}
+function enhanceSchoolList(){
+  schoolNodes.forEach(node=>{
+    const school=schoolMap.get(node.dataset.schoolId); if(!school) return;
+    node.style.setProperty('--accent', school.color);
+    node.style.setProperty('--accent-rgb', school.rgb);
+    if(!node.querySelector('.school-pin-dot')){
+      const dot=document.createElement('span');
+      dot.className='school-pin-dot';
+      dot.setAttribute('aria-hidden','true');
+      node.appendChild(dot);
+    }
+    node.title=`${schoolName(school,true)}｜${schoolAddress(school)}`;
+    node.addEventListener('mouseenter', ()=>setActiveSchool(school.id,false));
+    node.addEventListener('focusin', ()=>setActiveSchool(school.id,false));
+    node.addEventListener('mouseleave', clearActiveSchool);
+    node.addEventListener('focusout', clearActiveSchool);
+  });
+}
+function setPaused(p){
+ paused=p;
+ const translated=p?LANG_PACKS[currentLanguage].resume:LANG_PACKS[currentLanguage].pause;
+ pauseBtn.classList.toggle('is-paused',p);
+ pauseBtn.querySelector('.glow-label').textContent=translated.replace(/^[Ⅱ▶]\s*/, '');
+ pauseBtn.setAttribute('aria-pressed',String(p));
+ draw();
+}
+function updateSliderLabel(){
+  const ratio=(Number(slider.value)-Number(slider.min))/(Number(slider.max)-Number(slider.min));
+  const thumbWidth=36;
+  const available=slider.getBoundingClientRect().width;
+  // HTML range 原生拇指的中心線：thumbWidth/2 至 width-thumbWidth/2。
+  // 直接以像素定位，不依賴百分比 calc()，避免 resize 與拖曳時偏離。
+  out.style.left=(thumbWidth/2+Math.max(0,available-thumbWidth)*ratio)+'px';
+  out.textContent=slider.value;
+  out.value=slider.value;
+  slider.setAttribute('aria-valuetext',slider.value);
+  slider.style.setProperty('--fill',Math.round(ratio*100)+'%');
+}
+slider.addEventListener('input',()=>{intensity=Number(slider.value)/100;updateSliderLabel();draw()});
+new ResizeObserver(updateSliderLabel).observe(slider);
+new ResizeObserver(fitSchoolNames).observe(document.querySelector('.school-columns'));
+window.addEventListener('resize',fitSchoolNames);
+document.fonts?.ready.then(fitSchoolNames);
+window.addEventListener('resize',updateSliderLabel);
+pauseBtn.addEventListener('click',()=>setPaused(!paused));
+
+document.addEventListener('visibilitychange',()=>{active=!document.hidden;lastFrame=0});
+new ResizeObserver(resize).observe(map);
+
+function readCounty(data){
+  const feat=findTaipei(data);
+  if(!feat) return false;
+  const r=getRings(feat);
+  if(!r.length) return false;
+  const pts=r.flat();
+  if(!pts.every(p=>p[0]>121.3&&p[0]<121.9&&p[1]>24.8&&p[1]<25.3)) return false;
+  rings=r;boundaryIsOfficial=true;recalibrate();draw();return true;
+}
+async function fetchJSON(url,timeout=14000){
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),timeout);
+  try{const res=await fetch(url,{signal:ctl.signal,mode:'cors'});if(!res.ok)throw Error('HTTP '+res.status);return await res.json()}
+  finally{clearTimeout(timer)}
+}
+async function loadBoundary(){
+  let cityOK=false;
+  for(const url of COUNTY_URLS){
+    try{const data=await fetchJSON(url);if(readCounty(data)){cityOK=true;break;}}
+    catch(e){console.warn('縣市圖資無法讀取:',url,e.message)}
+  }
+  note.dataset.status=cityOK?'mapLoaded':'mapError';
+  note.textContent=LANG_PACKS[currentLanguage][note.dataset.status];
+}
+function tick(t){
+ if(!lastFrame)lastFrame=t;
+ const dt=Math.min(.05,(t-lastFrame)/1000);lastFrame=t;
+ if(active&&!paused){time+=dt;draw()}
+ requestAnimationFrame(tick);
+}
+enhanceSchoolList();renderLanguage();fitSchoolNames();
+updateSliderLabel();resize();setPaused(paused);requestAnimationFrame(tick);loadBoundary();
+})();
+</script>
+
+</body>
+</html>
+
